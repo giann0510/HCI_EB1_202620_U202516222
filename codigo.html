@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruta Fácil - Experiencia de Viaje</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de navegación entre segmentos (Prototipo) -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+          <circle cx="5" cy="12" r="2" />
+          <circle cx="19" cy="12" r="2" />
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">Ruta Fácil</span>
+        <span class="brand-tag">Asistente de Movilidad</span>
+      </div>
+    </div>
+
+    <nav class="segment-switcher" aria-label="Selector de pantallas por segmento">
+      <button class="segment-btn active" data-screen="screen-equipaje">
+        1. Con Equipaje
+      </button>
+      <button class="segment-btn" data-screen="screen-rutas">
+        2. Rutas Compartidas
+      </button>
+      <button class="segment-btn" data-screen="screen-experiencia">
+        3. Poca Experiencia
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-container">
+    <!-- =========================================================
+         PANTALLA 1: PASAJEROS CON EQUIPAJE
+    ========================================================== -->
+    <section id="screen-equipaje" class="screen active" aria-labelledby="title-equipaje">
+      <div class="screen-header">
+        <div>
+          <span class="badge-segment">Segmento 1 · Pasajeros con equipaje</span>
+          <h1 id="title-equipaje">Accesibilidad de Estaciones</h1>
+          <p class="subtitle">
+            Ubicación actual detectada: <strong>Av. Los Álamos 420</strong> · Mostrando todas las estaciones habilitadas y no habilitadas.
+          </p>
+        </div>
+
+        <div class="summary-pills">
+          <div class="pill pill-enabled">
+            <span class="dot"></span>
+            <span id="count-enabled">4 Habilitadas</span>
+          </div>
+          <div class="pill pill-disabled">
+            <span class="dot"></span>
+            <span id="count-disabled">4 No habilitadas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="legend-info">
+          <span><strong>Habilitada:</strong> Ascensor, rampa y torniquete ancho.</span>
+          <span><strong>No habilitada:</strong> Solo escaleras o acceso estrecho.</span>
+        </div>
+        <div class="sort-control">
+          <label for="sort-stations">Ordenar por:</label>
+          <select id="sort-stations">
+            <option value="distance">Menor distancia</option>
+            <option value="status">Habilitadas primero</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Contenedor donde se listan TODAS las estaciones -->
+      <div id="stations-grid" class="stations-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: PASAJEROS QUE COMPARTEN RUTAS
+    ========================================================== -->
+    <section id="screen-rutas" class="screen" aria-labelledby="title-rutas">
+      <div class="screen-header">
+        <div>
+          <span class="badge-segment">Segmento 2 · Pasajeros que comparten rutas</span>
+          <h1 id="title-rutas">Planificador de Ruta Compartida Óptima</h1>
+          <p class="subtitle">
+            Calcula el mejor trayecto según tu destino, optimizando tiempo, costo y coincidencia con otros viajeros.
+          </p>
+        </div>
+      </div>
+
+      <div class="routes-layout">
+        <!-- Panel izquierdo: Controles y condiciones del viaje -->
+        <aside class="route-panel">
+          <div class="card">
+            <h2 class="card-title">Configura tu trayecto</h2>
+
+            <div class="form-group">
+              <label for="origin-select">Estación de origen</label>
+              <select id="origin-select">
+                <option value="sol">Estación Central del Sol</option>
+                <option value="jardin">Estación Plaza Jardín</option>
+                <option value="campus">Estación Campus Universitario</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="destination-select">¿A dónde quieres llegar?</label>
+              <select id="destination-select">
+                <option value="aurora">Terminal Aurora</option>
+                <option value="industrial">Estación Parque Industrial</option>
+                <option value="mirador">Estación Mirador Sur</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Prioridad de cálculo</label>
+              <div class="priority-group">
+                <button type="button" class="priority-btn active" data-mode="optimal">Óptima</button>
+                <button type="button" class="priority-btn" data-mode="fast">Más rápida</button>
+                <button type="button" class="priority-btn" data-mode="shared">Más compartida</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condiciones del viaje -->
+          <div class="card conditions-card">
+            <div class="conditions-header">
+              <h2 class="card-title">Condiciones del viaje</h2>
+              <span id="route-badge" class="route-tag">Ruta Óptima</span>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">Tiempo total</span>
+                <strong id="metric-time" class="metric-value">24 min</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Distancia estimada</span>
+                <strong id="metric-distance" class="metric-value">8.4 km</strong>
+              </div>
+              <div class="metric-box highlight">
+                <span class="metric-label">Costo total del viaje</span>
+                <strong id="metric-cost" class="metric-value">S/ 3.20</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Pasajeros en ruta</span>
+                <strong id="metric-passengers" class="metric-value">4 viajeros</strong>
+              </div>
+            </div>
+
+            <div class="trip-extra">
+              <div class="extra-row">
+                <span>Ahorro por tarifa compartida:</span>
+                <strong id="metric-savings" class="text-success">S/ 1.80 (36%)</strong>
+              </div>
+              <div class="extra-row">
+                <span>Nivel de ocupación unidad:</span>
+                <strong id="metric-occupancy">Moderado (65%)</strong>
+              </div>
+              <div class="extra-row">
+                <span>Tramo sugerido:</span>
+                <strong id="metric-path-text">Sol → Centro → Aurora</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Panel derecho: Mapa interactivo -->
+        <div class="card map-card">
+          <div class="map-header">
+            <div>
+              <h3>Mapa de Red y Ruta Calculada</h3>
+              <p>Visualización en tiempo real de nodos conectados</p>
+            </div>
+            <div class="map-legend">
+              <span><i class="legend-dot origin"></i> Origen</span>
+              <span><i class="legend-dot stop"></i> Escala</span>
+              <span><i class="legend-dot dest"></i> Destino</span>
+            </div>
+          </div>
+
+          <div class="map-wrapper">
+            <svg id="network-map" viewBox="0 0 700 420" role="img" aria-label="Mapa de estaciones y ruta óptima">
+              <!-- Fondo y cuadrícula urbana -->
+              <rect width="700" height="420" rx="14" fill="#0f172a" />
+              <g stroke="#1e293b" stroke-width="1">
+                <line x1="0" y1="70" x2="700" y2="70" />
+                <line x1="0" y1="140" x2="700" y2="140" />
+                <line x1="0" y1="210" x2="700" y2="210" />
+                <line x1="0" y1="280" x2="700" y2="280" />
+                <line x1="0" y1="350" x2="700" y2="350" />
+                <line x1="100" y1="0" x2="100" y2="420" />
+                <line x1="200" y1="0" x2="200" y2="420" />
+                <line x1="300" y1="0" x2="300" y2="420" />
+                <line x1="400" y1="0" x2="400" y2="420" />
+                <line x1="500" y1="0" x2="500" y2="420" />
+                <line x1="600" y1="0" x2="600" y2="420" />
+              </g>
+
+              <!-- Líneas base de la red (rutas disponibles) -->
+              <g stroke="#334155" stroke-width="4" fill="none" stroke-linecap="round">
+                <polyline points="110,320 220,240 350,210 560,110" />
+                <polyline points="150,120 220,240 350,210 580,280" />
+                <polyline points="110,320 430,350 580,280" />
+                <polyline points="350,210 430,350" />
+                <polyline points="150,120 350,210" />
+              </g>
+
+              <!-- Ruta óptima resaltada (se actualiza por JS) -->
+              <polyline id="active-route-glow" points="" fill="none" stroke="#14b8a6" stroke-width="12" stroke-opacity="0.25" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline id="active-route-line" class="animated-route" points="" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Grupo de nodos de estaciones (se dibuja por JS) -->
+              <g id="map-nodes"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: PASAJEROS CON POCA EXPERIENCIA (CONSULTAR SALDO)
+    ========================================================== -->
+    <section id="screen-experiencia" class="screen" aria-labelledby="title-experiencia">
+      <div class="beginner-layout">
+        <!-- Menú desplegado al lado izquierdo -->
+        <aside class="left-sidebar" aria-label="Menú principal desplegado">
+          <div class="sidebar-header">
+            <span class="sidebar-badge">Modo Guiado</span>
+            <h2>Menú Principal</h2>
+          </div>
+
+          <ul class="sidebar-menu">
+            <li>
+              <button type="button" class="menu-item active" data-menu="saldo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                </svg>
+                <span>Consultar saldo</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item" data-menu="rutas">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="6" cy="19" r="3" />
+                  <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                  <circle cx="18" cy="5" r="3" />
+                </svg>
+                <span>Mis rutas</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item" data-menu="estaciones">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Estaciones</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item" data-menu="guia">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span>Cómo viajar paso a paso</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item" data-menu="recarga">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Recargar tarjeta</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="sidebar-help-box">
+            <strong>¿Necesitas ayuda?</strong>
+            <p>En cada estación encontrarás personal con chaleco turquesa de Ruta Fácil.</p>
+          </div>
+        </aside>
+
+        <!-- Área principal: Pantalla Consultar Saldo -->
+        <div class="beginner-main">
+          <div class="screen-header">
+            <div>
+              <span class="badge-segment">Segmento 3 · Pasajeros con poca experiencia</span>
+              <h1 id="title-experiencia">Consultar Saldo</h1>
+              <p class="subtitle">Revisa cuánto dinero tienes disponible en tu tarjeta antes de iniciar tu viaje.</p>
+            </div>
+          </div>
+
+          <!-- Aviso contextual si el usuario hace clic en otras opciones del menú izquierdo -->
+          <div id="menu-feedback-banner" class="info-banner hidden">
+            <span id="menu-feedback-text"></span>
+            <button type="button" id="back-to-balance-btn">Volver a Consultar saldo</button>
+          </div>
+
+          <!-- Tarjeta principal del pasajero: Foto, Nombre y Saldo disponible -->
+          <div class="balance-hero-card">
+            <div class="passenger-profile">
+              <!-- Foto del pasajero (ilustración vectorial limpia sin dependencias externas) -->
+              <div class="passenger-photo" aria-label="Foto de perfil de Elena Vargas">
+                <svg viewBox="0 0 120 120" width="104" height="104">
+                  <defs>
+                    <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0d9488" />
+                      <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" rx="60" fill="url(#avatarBg)" />
+                  <!-- Cabello -->
+                  <path d="M32 58c0-20 13-34 28-34s28 14 28 34v24H32V58z" fill="#1e293b" />
+                  <!-- Rostro -->
+                  <circle cx="60" cy="56" r="20" fill="#fde68a" />
+                  <!-- Ojos y sonrisa amigable -->
+                  <circle cx="53" cy="54" r="2.2" fill="#1e293b" />
+                  <circle cx="67" cy="54" r="2.2" fill="#1e293b" />
+                  <path d="M53 63c3 4 11 4 14 0" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                  <!-- Polera / Blusa -->
+                  <path d="M26 114c4-18 18-26 34-26s30 8 34 26H26z" fill="#f8fafc" />
+                </svg>
+              </div>
+
+              <div class="passenger-details">
+                <span class="passenger-role">Pasajera Registrada · Tarjeta Estándar</span>
+                <h2 class="passenger-name">Elena Vargas Soto</h2>
+                <p class="card-number">N.º de tarjeta: <strong>RF-2026-8841</strong></p>
+              </div>
+            </div>
+
+            <div class="balance-display-box">
+              <span class="balance-label">Saldo disponible actual</span>
+              <div class="balance-amount">S/ 24.50</div>
+              <div class="balance-status">
+                <span class="status-dot"></span>
+                <span>Saldo listo para viajar (alcanza para aprox. <strong>9 viajes</strong>)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guía rápida para viajeros con poca experiencia -->
+          <div class="beginner-cards-row">
+            <div class="card guide-card">
+              <h3>¿Cómo usar tu tarjeta en la estación?</h3>
+              <ol class="simple-steps">
+                <li><strong>1. Ubica el lector:</strong> Busca el círculo iluminado en la parte superior del torniquete.</li>
+                <li><strong>2. Acerca tu tarjeta:</strong> Apoya tu tarjeta por 1 segundo hasta escuchar un pitido.</li>
+                <li><strong>3. Verifica en pantalla:</strong> Verás el descuento del pasaje y tu nuevo saldo al instante.</li>
+              </ol>
+            </div>
+
+            <div class="card history-card">
+              <h3>Últimos movimientos</h3>
+              <ul class="movements-list">
+                <li>
+                  <div>
+                    <strong>Recarga en módulo</strong>
+                    <span>Ayer · Estación Central del Sol</span>
+                  </div>
+                  <span class="amount-plus">+ S/ 20.00</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Viaje realizado</strong>
+                    <span>Ayer · Sol → Campus Universitario</span>
+                  </div>
+                  <span class="amount-minus">- S/ 2.50</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Viaje realizado</strong>
+                    <span>Hace 2 días · Plaza Jardín → Sol</span>
+                  </div>
+                  <span class="amount-minus">- S/ 2.50</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
